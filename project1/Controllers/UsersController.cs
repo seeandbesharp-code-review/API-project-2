@@ -15,7 +15,11 @@ namespace project1.Controllers
     [ApiController]
     public class Userscontroller : ControllerBase
     {
-       UserServices _s = new UserServices();
+        IUserServices _s;
+        public Userscontroller(IUserServices i)
+        {
+            _s = i;
+        }
 
         //GET: api/<users>
         [HttpGet]
