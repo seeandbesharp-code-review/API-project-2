@@ -8,46 +8,46 @@ namespace Services
 
     public class UserServices
     {
-        UserRepository r=new UserRepository();
+        private readonly UserRepository _userRepository = new UserRepository();
         public IEnumerable<User> GetUsers()
         {
-            return r.GetUsers();
+            return _userRepository.GetUsers();
         }
         public User? GetUserById(int id)
         {
-            return r.GetUserById(id);
+            return _userRepository.GetUserById(id);
         }
 
         public User AddNewUser(User user)
         {
-            PasswordService p = new PasswordService();
-            PassWord d = p.getStrengthByPassword(user.Password);
-            user.Password.Strength = d.Strength;
-            if(d.Strength>=2)
+            PasswordService passwordService = new PasswordService();
+            PassWord passwordResult = passwordService.GetStrengthByPassword(user.Password);
+            user.Password.Strength = passwordResult.Strength;
+            if(passwordResult.Strength>=2)
             {
-                return r.AddNewUser(user);
+                return _userRepository.AddNewUser(user);
             }
             return null;
         }
 
         public User? Login(User value)
         {
-            return r.Login(value);
+            return _userRepository.Login(value);
         }
-        public User update(int id, User value)
+        public User UpdateUser(int id, User value)
         {
-            PasswordService p = new PasswordService();
-            PassWord d = p.getStrengthByPassword(value.Password);
-            value.Password.Strength = d.Strength;
-            if (d.Strength >=2)
+            PasswordService passwordService = new PasswordService();
+            PassWord passwordResult = passwordService.GetStrengthByPassword(value.Password);
+            value.Password.Strength = passwordResult.Strength;
+            if (passwordResult.Strength >=2)
             {
-                return r.update(id,value);
+                return _userRepository.UpdateUser(id,value);
             }
             return null;
         }
         public void Delete(int id)
         {
-           r.Delete(id);
+           _userRepository.Delete(id);
         }
 
     }

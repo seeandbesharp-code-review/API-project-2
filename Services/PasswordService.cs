@@ -10,12 +10,12 @@ namespace Services
 {
     public class PasswordService
     {
-        public PassWord getStrengthByPassword(PassWord p)
+        public PassWord GetStrengthByPassword(PassWord password)
         {
 
-            var result = Zxcvbn.Core.EvaluatePassword(p.Password);
-            p.Strength = result.Score;
-            return p;
+            var result = Zxcvbn.Core.EvaluatePassword(password.Password);
+            password.Strength = result.Score;
+            return password;
         }
     }
 }

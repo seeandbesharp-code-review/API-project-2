@@ -9,43 +9,12 @@ namespace Api.Controllers
     [ApiController]
     public class PasswordController : ControllerBase
     {
-        // GET: api/<PasswordController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
-        PasswordService _p = new PasswordService();
-        // GET api/<PasswordController>/5
-        [HttpGet("{id}")]
-        public PassWord Get(PassWord p)
-        {
-            return _p.getStrengthByPassword(p);
-        }
+        private readonly PasswordService _passwordService = new PasswordService();
 
-        // POST api/<PasswordController>
         [HttpPost]
-        public void Post([FromBody] string value)
+        public PassWord Post([FromBody] PassWord password)
         {
-        }
-        [HttpPost("pass")]
-        
-        public PassWord Post([FromBody] PassWord p)
-        {
-            return _p.getStrengthByPassword(p);
-        }
-
-
-        // PUT api/<PasswordController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<PasswordController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
+            return _passwordService.GetStrengthByPassword(password);
         }
     }
 }
