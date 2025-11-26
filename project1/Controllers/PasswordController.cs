@@ -9,7 +9,12 @@ namespace Api.Controllers
     [ApiController]
     public class PasswordController : ControllerBase
     {
-        private readonly PasswordService _passwordService = new PasswordService();
+        private readonly IPasswordService _passwordService;
+        
+        public PasswordController(IPasswordService passwordService)
+        {
+            _passwordService = passwordService;
+        }
 
         [HttpPost]
         public PassWord Post([FromBody] PassWord password)

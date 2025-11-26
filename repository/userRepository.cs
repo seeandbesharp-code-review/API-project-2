@@ -4,7 +4,7 @@ using System.Text.Json;
 using UserModel;
 namespace Repository
 {
-    public class UserRepository
+    public class UserRepository : IUserRepository
     {
         private readonly string _filePath = "user.txt";
         public IEnumerable<User> GetUsers()
@@ -33,22 +33,22 @@ namespace Repository
                     if (user.UserId == id)
                         return user;
                 }
-                        return null;
-                }
+                return null;
+            }
         }
-        public User AddNewUser( User user)
+        public User AddNewUser(User user)
         {
             int numberOfUsers = System.IO.File.ReadLines(_filePath).Count();
             user.UserId = (int)(numberOfUsers + 1);
             string userJson = JsonSerializer.Serialize(user);
             System.IO.File.AppendAllText(_filePath, userJson + Environment.NewLine);
-            return  user;
+            return user;
         }
 
         public User? Login(User value)
         {
             using (StreamReader reader = System.IO.File.OpenText(_filePath))
-            {   
+            {
                 string? currentUserInFile;
                 while ((currentUserInFile = reader.ReadLine()) != null)
                 {
@@ -59,7 +59,7 @@ namespace Repository
             }
             return null;
         }
-        
+
         public User UpdateUser(int id, User value)
         {
             string textToReplace = string.Empty;

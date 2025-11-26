@@ -6,13 +6,20 @@ namespace Services
 {
 
 
-    public class UserServices
+    public class UserServices : IUserServices
     {
-        private readonly UserRepository _userRepository = new UserRepository();
+        private readonly IUserRepository _userRepository;
+        
+        public UserServices(IUserRepository userRepository)
+        {
+            _userRepository = userRepository;
+        }
+        
         public IEnumerable<User> GetUsers()
         {
             return _userRepository.GetUsers();
         }
+        
         public User? GetUserById(int id)
         {
             return _userRepository.GetUserById(id);
@@ -23,7 +30,7 @@ namespace Services
             PasswordService passwordService = new PasswordService();
             PassWord passwordResult = passwordService.GetStrengthByPassword(user.Password);
             user.Password.Strength = passwordResult.Strength;
-            if(passwordResult.Strength>=2)
+            if (passwordResult.Strength >= 2)
             {
                 return _userRepository.AddNewUser(user);
             }
@@ -39,15 +46,15 @@ namespace Services
             PasswordService passwordService = new PasswordService();
             PassWord passwordResult = passwordService.GetStrengthByPassword(value.Password);
             value.Password.Strength = passwordResult.Strength;
-            if (passwordResult.Strength >=2)
+            if (passwordResult.Strength >= 2)
             {
-                return _userRepository.UpdateUser(id,value);
+                return _userRepository.UpdateUser(id, value);
             }
             return null;
         }
         public void Delete(int id)
         {
-           _userRepository.Delete(id);
+            _userRepository.Delete(id);
         }
 
     }

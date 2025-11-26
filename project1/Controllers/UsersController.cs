@@ -14,7 +14,12 @@ namespace project1.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-       private readonly UserServices _userServices = new UserServices();
+        private readonly IUserServices _userServices;
+        
+        public UsersController(IUserServices userServices)
+        {
+            _userServices = userServices;
+        }
 
         //GET: api/<users>
         [HttpGet]
