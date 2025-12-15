@@ -10,6 +10,7 @@ using NLog.Web;
 using Repository;
 using Services;
 
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseNLog();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());

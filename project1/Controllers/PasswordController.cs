@@ -10,10 +10,12 @@ namespace Api.Controllers
     [ApiController]
     public class PasswordController : ControllerBase
     {
+        ILogger<PasswordController> _logger;
         IPasswordService _p;
-        public PasswordController(IPasswordService ip)
+        public PasswordController(IPasswordService ip, ILogger<PasswordController> logger)
         {
-            _p= ip;
+            _p= ip; 
+            _logger = logger;
         }
         
         //// GET api/<PasswordController>/5

@@ -11,14 +11,16 @@ namespace Api.Controllers
   [ApiController]
   public class CategoryController : ControllerBase
   {
-
-    ICategoryService _s;
-    public CategoryController(ICategoryService i)
+        ILogger<CategoryController> _logger;
+        ICategoryService _s;
+    public CategoryController(ICategoryService i, ILogger<CategoryController> logger)
     {
       _s = i;
-    }
-    // GET: api/<CategoryController>
-    [HttpGet]
+            _logger = logger;
+     }
+
+        // GET: api/<CategoryController>
+        [HttpGet]
     public async Task<IEnumerable<DtoCategory_Name_Id>> Get()
     {
       return await _s.GetCategories();

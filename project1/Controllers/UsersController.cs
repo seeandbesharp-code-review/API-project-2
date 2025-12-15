@@ -16,10 +16,12 @@ namespace project1.Controllers
     [ApiController]
     public class Userscontroller : ControllerBase
     {
+        ILogger<Userscontroller> _logger;
         IUserServices _s;
-        public Userscontroller(IUserServices i)
+        public Userscontroller(IUserServices i, ILogger<Userscontroller>logger)
         {
             _s = i;
+            _logger = logger;
         }
 
         //GET: api/<users>
@@ -59,9 +61,11 @@ namespace project1.Controllers
         [HttpPost("Login")]
         public async Task<ActionResult<DtoUser_Id_Name>> Login([FromBody] DtoUser_Gmail_Password user)
         {
+
             DtoUser_Id_Name res = await _s.Login(user);
             if(res!=null)
             {
+                _logger.LogInformation("login attempted with User Name {0} and password {1}",user.Gmail,user.Password);
                 return Ok(res);
             }
                  

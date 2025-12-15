@@ -11,14 +11,19 @@ namespace Api.Controllers
   [ApiController]
   public class OrderController : ControllerBase
   {
-    IOrderService _s;
-    public OrderController(IOrderService i)
+        ILogger<OrderController> _logger;
+
+        IOrderService _s;
+    public OrderController(IOrderService i, ILogger<OrderController> logger)
     {
       _s = i;
-    }
-    // GET api/<OrderController>/5
-    // GET api/<users>/5
-    [HttpGet("{id}")]
+      _logger = logger;
+        }
+
+  
+        // GET api/<OrderController>/5
+        // GET api/<users>/5
+        [HttpGet("{id}")]
     public async Task<ActionResult<DtoOrder_Id_UserId_Date_Sum_OrderItems>> Get(int id)
     {
     DtoOrder_Id_UserId_Date_Sum_OrderItems order = await _s.GetOrderById(id);
