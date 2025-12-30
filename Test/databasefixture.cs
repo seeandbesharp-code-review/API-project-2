@@ -18,7 +18,7 @@ namespace Test
       // Set up the test database connection and initialize the context
       var options = new DbContextOptionsBuilder<myDBContext>()
 
-          .UseSqlServer("Server=LAPTOP-LDNABVH4\\SQLEXPRESS;Database=Tests_329239529;Trusted_Connection=True;TrustServerCertificate=True;")
+          .UseSqlServer("Server=DESKTOP-L9S4R74;Database=Tests;Trusted_Connection=True;TrustServerCertificate=True;")
           .Options;
       Context = new myDBContext(options);
       Context.Database.EnsureCreated();
