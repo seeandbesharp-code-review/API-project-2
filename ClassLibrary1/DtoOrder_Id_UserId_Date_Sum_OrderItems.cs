@@ -9,6 +9,7 @@ namespace Dto
 {
   public class DtoOrder_Id_UserId_Date_Sum_OrderItems
   {
+    
     public int OrderId { get; set; }
 
     [Required(ErrorMessage = "User ID is required.")]

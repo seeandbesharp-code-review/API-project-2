@@ -16,7 +16,6 @@ namespace Dto
 
     public int? CategoryId { get; set; }
 
-    [Required(ErrorMessage = "Category name is required.")]
     public string CategoryName { get; set; }
 
     [Range(0, int.MaxValue, ErrorMessage = "Price must be bigger than 0")]
