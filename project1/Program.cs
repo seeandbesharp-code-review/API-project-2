@@ -16,7 +16,7 @@ builder.Host.UseNLog();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddDbContext<myDBContext>(options =>
 {
-    options.UseSqlServer(builder.Configuration.GetConnectionString("Rivka"));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Seminary"));
 });
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();

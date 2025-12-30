@@ -7,81 +7,80 @@ using Microsoft.EntityFrameworkCore;
 using Model;
 public partial class myDBContext : DbContext
 {
-    public myDBContext(DbContextOptions<myDBContext> options)
-        : base(options)
+  public myDBContext(DbContextOptions<myDBContext> options)
+      : base(options)
+  {
+  }
+  public myDBContext()
+  {
+
+  }
+  public virtual DbSet<Category> Categories { get; set; }
+
+  public virtual DbSet<Order> Orders { get; set; }
+
+  public virtual DbSet<OrderItem> OrderItems { get; set; }
+
+  public virtual DbSet<Product> Products { get; set; }
+
+  public virtual DbSet<User> Users { get; set; }
+
+  protected override void OnModelCreating(ModelBuilder modelBuilder)
+  {
+    modelBuilder.Entity<Category>(entity =>
     {
-    }
+      entity.HasKey(e => e.CategoryId).HasName("PK_Category");
 
-    public virtual DbSet<Category> Categories { get; set; }
-
-    public virtual DbSet<Order> Orders { get; set; }
-
-    public virtual DbSet<OrderItem> OrderItems { get; set; }
-
-    public virtual DbSet<Product> Products { get; set; }
-
-    public virtual DbSet<User> Users { get; set; }
-
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+      entity.Property(e => e.CategoryId).HasColumnName("Category_Id");
+    });
+    // //הוספה שלי!!!
+    //modelBuilder.Entity<User>()
+    //   .ToTable("Users", "dbo");
+    ////עד פה
+    modelBuilder.Entity<Order>(entity =>
     {
-        modelBuilder.Entity<Order>().ToTable("Order");
+      entity.Property(e => e.OrderId).HasColumnName("Order_id");
 
-        modelBuilder.Entity<Category>().ToTable("Category");
-        modelBuilder.Entity<Product>().ToTable("Product");
-        modelBuilder.Entity<Category>(entity =>
-        {
-            entity.HasKey(e => e.CategoryId).HasName("PK_Category");
+      entity.HasOne(d => d.User).WithMany(p => p.Orders)
+          .HasForeignKey(d => d.UserId)
+          .OnDelete(DeleteBehavior.ClientSetNull)
+          .HasConstraintName("FK_Orders_Users");
+    });
 
-            entity.Property(e => e.CategoryId).HasColumnName("CategoryId");
-        });
-        // //הוספה שלי!!!
-        //modelBuilder.Entity<User>()
-        //   .ToTable("Users", "dbo");
-        ////עד פה
-        modelBuilder.Entity<Order>(entity =>
-        {
-            entity.Property(e => e.OrderId).HasColumnName("OrderId");
+    modelBuilder.Entity<OrderItem>(entity =>
+    {
+      entity.ToTable("Order-Item");
 
-            entity.HasOne(d => d.User).WithMany(p => p.Orders)
-                .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Orders_Users");
-        });
+      entity.Property(e => e.OrderItemId).HasColumnName("OrderItem_Id");
+      entity.Property(e => e.OrderId).HasColumnName("Order_Id");
+      entity.Property(e => e.ProductId).HasColumnName("Product_Id");
+      entity.Property(e => e.Quantity).HasColumnName("quantity");
 
-        modelBuilder.Entity<OrderItem>(entity =>
-        {
-            entity.ToTable("OrderItem");
+      entity.HasOne(d => d.Order).WithMany(p => p.OrderItems)
+          .HasForeignKey(d => d.OrderId)
+          .OnDelete(DeleteBehavior.ClientSetNull)
+          .HasConstraintName("FK_Order-Item_Orders");
 
-            entity.Property(e => e.OrderItemId).HasColumnName("OrderItemId");
-            entity.Property(e => e.OrderId).HasColumnName("OrderId");
-            entity.Property(e => e.ProductId).HasColumnName("ProductId");
-            entity.Property(e => e.Quantity).HasColumnName("quantity");
+      entity.HasOne(d => d.Product).WithMany(p => p.OrderItems)
+          .HasForeignKey(d => d.ProductId)
+          .HasConstraintName("FK_Order-Item_Products");
+    });
 
-            entity.HasOne(d => d.Order).WithMany(p => p.OrderItems)
-                .HasForeignKey(d => d.OrderId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Order-Item_Orders");
+    modelBuilder.Entity<Product>(entity =>
+    {
+      entity.HasKey(e => e.ProductId).HasName("PK_Product");
 
-            entity.HasOne(d => d.Product).WithMany(p => p.OrderItems)
-                .HasForeignKey(d => d.ProductId)
-                .HasConstraintName("FK_Order-Item_Products");
-        });
+      entity.Property(e => e.ProductId).HasColumnName("Product_id");
+      entity.Property(e => e.CategoryId).HasColumnName("Category_Id");
+      entity.Property(e => e.ImageUrl).HasColumnName("Image_URL");
 
-        modelBuilder.Entity<Product>(entity =>
-        {
-            entity.HasKey(e => e.ProductId).HasName("PK_Product");
+      entity.HasOne(d => d.Category).WithMany(p => p.Products)
+          .HasForeignKey(d => d.CategoryId)
+          .HasConstraintName("FK_Product_Category");
+    });
 
-            entity.Property(e => e.ProductId).HasColumnName("Productid");
-            entity.Property(e => e.CategoryId).HasColumnName("CategoryId");
-            entity.Property(e => e.ImageUrl).HasColumnName("ImageURL");
+    OnModelCreatingPartial(modelBuilder);
+  }
 
-            entity.HasOne(d => d.Category).WithMany(p => p.Products)
-                .HasForeignKey(d => d.CategoryId)
-                .HasConstraintName("FK_Product_Category");
-        });
-
-        OnModelCreatingPartial(modelBuilder);
-    }
-
-    partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+  partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }

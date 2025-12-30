@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,13 +8,13 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Dto
 {
-    //public record DtoUser_Id_Name(string? UserId,string UserFirstName);
+  //public record DtoUser_Id_Name(string? UserId,string UserFirstName);
 
-    public class DtoUser_Id_Name
-    {
-        public string? UserId { get; set; }
-       public string UserFirstName { get; set; }
-    }
+  public class DtoUser_Id_Name
+  {
+    public string? UserId { get; set; }
+    public string UserFirstName { get; set; }
+  }
 
-    
+
 }
