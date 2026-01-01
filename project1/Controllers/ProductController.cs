@@ -22,9 +22,9 @@ namespace Api.Controllers
         }
     // GET: api/<CategoryController>
     [HttpGet]
-    public async Task<IEnumerable<DtoProduct_Id_Name_Category_Price_Desc_Image>> Gets([FromBody] int[]? categoryId, int? minPrice, int? maxPrice, int? limit, int? page, Boolean desc)
+    public async Task<(IEnumerable<DtoProduct_Id_Name_Category_Price_Desc_Image>,int TotalCount)> Gets(int position, int skip, string? desc, double? minPrice, double? maxPrice, int?[] categoryIds)
     {
-      return await _s.GetProducts(categoryId, minPrice, maxPrice, limit, page, desc);
+      return await _s.getProducts(position, skip, desc, minPrice, maxPrice, categoryIds);
     }
   }
 }
