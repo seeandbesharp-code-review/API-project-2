@@ -80,13 +80,8 @@ namespace Tests
         public async Task AddNewOrder_ShouldHandleMultipleItems()
         {
             var order = await CreateSampleOrderAsync("multi@order.com");
-
-            // במקום [0], נשתמש ב-First() כדי לקבל את המוצר הראשון
             var firstProductId = order.OrderItems.First().ProductId;
-
-            // הוספת פריט נוסף לאותה הזמנה
             order.OrderItems.Add(new OrderItem { ProductId = firstProductId, Quantity = 5 });
-
             var result = await _orderRepository.AddNewOrder(order);
             Assert.Equal(2, result.OrderItems.Count);
         }

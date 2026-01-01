@@ -123,5 +123,39 @@ namespace Tests
             var result = await _userRepository.Login(new User { Gmail = "loginok@test.com", Password = "CorrectPassword" });
             Assert.NotNull(result);
         }
+
+        //[Fact]
+        //public async Task AddNewUser_ShouldThrowValidationException_WhenPasswordTooShort()
+        //{
+        //    var user = new User { Gmail = "short@test.com", Password = "1" };
+        //    await Assert.ThrowsAsync<DbUpdateException>(async () => await _userRepository.AddNewUser(user));
+        //}
+        //[Fact]
+        //public async Task Update_ShouldThrowException_WhenDataIsInvalid()
+        //{
+        //    var user = await _userRepository.AddNewUser(new User { Gmail = "invalid@test.com", Password = "Password123" });
+        //    user.Gmail = "not-an-email";
+        //    await Assert.ThrowsAsync<DbUpdateException>(async () => await _userRepository.update(user.UserId, user));
+        //}
+
+        //[Fact]
+        //public async Task AddNewUser_ShouldThrowValidationException_WhenEmailInvalid()
+        //{
+        //    var user = new User { Gmail = "bad-email", Password = "Password123" };
+        //    await Assert.ThrowsAsync<DbUpdateException>(async () => await _userRepository.AddNewUser(user));
+        //}
+        //[Fact]
+        //public async Task AddNewUser_ShouldThrowValidationException_WhenPasswordTooShort()
+        //{
+        //    var user = new User { Gmail = "short@test.com", Password = "1" };
+        //    await Assert.ThrowsAsync<DbUpdateException>(async () => await _userRepository.AddNewUser(user));
+        //}
+        //[Fact]
+        //public async Task AddNewUser_ShouldThrowValidationException_WhenEmailAlreadyExists()
+        //{
+        //    await _userRepository.AddNewUser(new User { Gmail = "dup@test.com", Password = "Password123" });
+        //    var duplicateUser = new User { Gmail = "dup@test.com", Password = "Password456" };
+        //    await Assert.ThrowsAsync<DbUpdateException>(async () => await _userRepository.AddNewUser(duplicateUser));
+        //}
     }
 }
