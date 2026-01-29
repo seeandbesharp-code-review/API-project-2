@@ -10,21 +10,21 @@ namespace Repository
 {
   public class OrderRepository : IOrderRepository
   {
-    myDBContext dbContext;
-    public OrderRepository(myDBContext dbContext)
+    MyDbContext _dbContext;
+    public OrderRepository(MyDbContext dbContext)
     {
-      this.dbContext = dbContext;
+      _dbContext = dbContext;
     }
         public async Task<Order?> GetOrderById(int id)
         {
-            return await dbContext.Orders
+            return await _dbContext.Orders
                                    .Include(o => o.OrderItems)  // כלול את ה-OrderItems בהזמנה
                                    .FirstOrDefaultAsync(o => o.OrderId == id);  // אם לא מצאת את ההזמנה, החזר null
         }
         public async Task<Order> AddNewOrder(Order order)
     {
-      await dbContext.Orders.AddAsync(order);
-      await dbContext.SaveChangesAsync();
+      await _dbContext.Orders.AddAsync(order);
+      await _dbContext.SaveChangesAsync();
       return order;
     }
   }

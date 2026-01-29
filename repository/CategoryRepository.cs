@@ -10,14 +10,14 @@ namespace Repository
 {
   public class CategoryRepository : ICategoryRepository
   {
-    myDBContext dbContext;
-    public CategoryRepository(myDBContext dbContext)
+    MyDbContext _dbContext;
+    public CategoryRepository(MyDbContext dbContext)
     {
-      this.dbContext = dbContext;
+      _dbContext = dbContext;
     }
     public async Task<List<Category>> GetCategories()
     {
-      return await dbContext.Categories.ToListAsync();
+      return await _dbContext.Categories.ToListAsync();
     }
   }
 }

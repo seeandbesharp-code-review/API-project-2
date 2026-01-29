@@ -9,14 +9,14 @@ namespace Repository
 {
   public class ProductRepository : IProductRepository
   {
-    myDBContext dbContext;
-    public ProductRepository(myDBContext dbContext)
+    MyDbContext _dbContext;
+    public ProductRepository(MyDbContext dbContext)
     {
-      this.dbContext = dbContext;
+      _dbContext = dbContext;
     }
-        public async Task<(List<Product> Items, int TotalCount)> getProducts(int position, int skip, string? desc, double? minPrice, double? maxPrice,int?[] categoryIds)
+        public async Task<(List<Product> Items, int TotalCount)> GetProducts(int position, int skip, string? desc, double? minPrice, double? maxPrice,int?[] categoryIds)
         {
-            var query = dbContext.Products.Where(product =>
+            var query = _dbContext.Products.Where(product =>
                 (desc == null ? (true) : (product.Description.Contains(desc)))
                 && ((minPrice == null) ? (true) : (product.Price >= minPrice))
                 && ((maxPrice == null) ? (true) : (product.Price <= maxPrice))
